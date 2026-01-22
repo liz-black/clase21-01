@@ -65,7 +65,11 @@ input{
 <div class="card">
 🧮 <b>Ejercicio 1:</b> Promedio de 50 números <br>
 <button onclick="ejercicio1()">▶ Ejecutar</button>
-<div id="resultado1" class="resultado"></div>
+<div class="resultado">
+    <p id="promedio"></p>
+    <p id="cantidad"></p>
+    <p id="lista"></p>
+</div>
 </div>
 
 <div class="card">
@@ -131,14 +135,36 @@ input{
 
 <script>
 // Ejercicio 1
-function ejercicio1(){
-    let v=[], suma=0;
-    for(let i=0;i<50;i++){
-        v[i]=Math.floor(Math.random()*100);
-        suma+=v[i];
+function calcular(){
+    let v = [];
+    let suma = 0;
+    let mayores = [];
+
+    // Llenar el vector con 50 números aleatorios
+    for(let i = 0; i < 50; i++){
+        v[i] = Math.floor(Math.random() * 100); // 0 a 99
+        suma += v[i];
     }
-    let prom=suma/50;
-    resultado1.innerText="📌 Promedio: "+prom.toFixed(2);
+
+    // Calcular el promedio
+    let promedio = suma / 50;
+
+    // Buscar valores mayores que el promedio
+    for(let i = 0; i < 50; i++){
+        if(v[i] > promedio){
+            mayores.push(v[i]);
+        }
+    }
+
+    // Mostrar resultados
+    document.getElementById("promedio").innerText =
+        "📌 Promedio: " + promedio.toFixed(2);
+
+    document.getElementById("cantidad").innerText =
+        "📊 Cantidad de valores mayores al promedio: " + mayores.length;
+
+    document.getElementById("lista").innerText =
+        "📋 Valores mayores al promedio: " + mayores.join(", ");
 }
 
 // Ejercicio 2
@@ -257,3 +283,4 @@ function ejercicio11(){
 
 </body>
 </html>
+
