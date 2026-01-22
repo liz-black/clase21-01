@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Práctica de Vectores</title>
+
+<style>
+body{
+    background: linear-gradient(135deg, #6a1b9a, #ab47bc);
+    font-family: Arial, sans-serif;
+    color: #fff;
+    padding: 20px;
+}
+
+h2{
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.card{
+    background: rgba(255,255,255,0.15);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+}
+
+button{
+    background: #ffffff;
+    color: #6a1b9a;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover{
+    background: #e1bee7;
+}
+
+input{
+    padding: 5px;
+    border-radius: 10px;
+    border: none;
+}
+
+.resultado{
+    background: #fff;
+    color: #4a148c;
+    padding: 8px;
+    margin-top: 8px;
+    border-radius: 10px;
+    max-height: 120px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>📊 Práctica de Vectores 💜</h2>
+
+<div class="card">
+🧮 <b>Ejercicio 1:</b> Promedio de 50 números <br>
+<button onclick="ejercicio1()">▶ Ejecutar</button>
+<div id="resultado1" class="resultado"></div>
+</div>
+
+<div class="card">
+➕ <b>Ejercicio 2:</b> Suma de dos vectores (45) <br>
+<button onclick="ejercicio2()">▶ Ejecutar</button>
+<div id="resultado2" class="resultado"></div>
+</div>
+
+<div class="card">
+🏆 <b>Ejercicio 3:</b> Mayor elemento (20) <br>
+<button onclick="ejercicio3()">▶ Ejecutar</button>
+<div id="resultado3" class="resultado"></div>
+</div>
+
+<div class="card">
+✖️ <b>Ejercicio 4:</b> Cuadrado de 500 números <br>
+<button onclick="ejercicio4()">▶ Ejecutar</button>
+<div id="resultado4" class="resultado"></div>
+</div>
+
+<div class="card">
+📉📈 <b>Ejercicio 5:</b> Ceros, positivos y negativos (300) <br>
+<button onclick="ejercicio5()">▶ Ejecutar</button>
+<div id="resultado5" class="resultado"></div>
+</div>
+
+<div class="card">
+🔄 <b>Ejercicio 6:</b> Vector inverso (150) <br>
+<button onclick="ejercicio6()">▶ Ejecutar</button>
+<div id="resultado6" class="resultado"></div>
+</div>
+
+<div class="card">
+🟰 <b>Ejercicio 7:</b> Comparar vectores (100) <br>
+<button onclick="ejercicio7()">▶ Ejecutar</button>
+<div id="resultado7" class="resultado"></div>
+</div>
+
+<div class="card">
+📶 <b>Ejercicio 8:</b> Vector ordenado <br>
+<button onclick="ejercicio8()">▶ Ejecutar</button>
+<div id="resultado8" class="resultado"></div>
+</div>
+
+<div class="card">
+🔍 <b>Ejercicio 9:</b> Búsqueda secuencial <br>
+<input type="number" id="num">
+<button onclick="ejercicio9()">Buscar</button>
+<div id="resultado9" class="resultado"></div>
+</div>
+
+<div class="card">
+✖️ <b>Ejercicio 10:</b> Multiplicación A y B (20) <br>
+<button onclick="ejercicio10()">▶ Ejecutar</button>
+<div id="resultado10" class="resultado"></div>
+</div>
+
+<div class="card">
+🧬 <b>Ejercicio 11:</b> Serie Fibonacci (100) <br>
+<button onclick="ejercicio11()">▶ Ejecutar</button>
+<div id="resultado11" class="resultado"></div>
+</div>
+
+<script>
+// Ejercicio 1
+function ejercicio1(){
+    let v=[], suma=0;
+    for(let i=0;i<50;i++){
+        v[i]=Math.floor(Math.random()*100);
+        suma+=v[i];
+    }
+    let prom=suma/50;
+    resultado1.innerText="📌 Promedio: "+prom.toFixed(2);
+}
+
+// Ejercicio 2
+function ejercicio2(){
+    let A=[],B=[],C=[];
+    for(let i=0;i<45;i++){
+        A[i]=Math.floor(Math.random()*10);
+        B[i]=Math.floor(Math.random()*10);
+        C[i]=A[i]+B[i];
+    }
+    resultado2.innerText=C.join(", ");
+}
+
+// Ejercicio 3
+function ejercicio3(){
+    let v=[], mayor=0, pos=0;
+    for(let i=0;i<20;i++){
+        v[i]=Math.floor(Math.random()*100);
+        if(v[i]>mayor){
+            mayor=v[i];
+            pos=i;
+        }
+    }
+    resultado3.innerText="🏆 Mayor: "+mayor+"\n📍 Posición: "+pos;
+}
+
+// Ejercicio 4
+function ejercicio4(){
+    let a=[], b=[];
+    for(let i=0;i<500;i++){
+        a[i]=i;
+        b[i]=a[i]*a[i];
+    }
+    resultado4.innerText=b.join(", ");
+}
+
+// Ejercicio 5
+function ejercicio5(){
+    let v=[], c=0,p=0,n=0;
+    for(let i=0;i<300;i++){
+        v[i]=Math.floor(Math.random()*20-10);
+        if(v[i]==0)c++;
+        else if(v[i]>0)p++;
+        else n++;
+    }
+    resultado5.innerText=
+    "⭕ Ceros: "+c+
+    "\n➕ Positivos: "+p+
+    "\n➖ Negativos: "+n;
+}
+
+// Ejercicio 6
+function ejercicio6(){
+    let a=[], b=[];
+    for(let i=0;i<150;i++) a[i]=i+1;
+    for(let i=0;i<150;i++) b[i]=a[149-i];
+    resultado6.innerText=b.join(", ");
+}
+
+// Ejercicio 7
+function ejercicio7(){
+    let A=[],B=[], iguales=true;
+    for(let i=0;i<100;i++){
+        A[i]=i;
+        B[i]=i;
+        if(A[i]!=B[i]) iguales=false;
+    }
+    resultado7.innerText= iguales?"✅ IGUALES":"❌ DIFERENTES";
+}
+
+// Ejercicio 8
+function ejercicio8(){
+    let v=[], ordenado=true;
+    for(let i=0;i<100;i++) v[i]=i;
+    for(let i=0;i<99;i++)
+        if(v[i]>v[i+1]) ordenado=false;
+    resultado8.innerText= ordenado?"✅ SI":"❌ NO";
+}
+
+// Ejercicio 9
+function ejercicio9(){
+    let X=[], pos=-1, buscar=parseInt(num.value);
+    for(let i=0;i<80;i++) X[i]=Math.floor(Math.random()*10);
+    for(let i=0;i<80;i++){
+        if(X[i]==buscar){
+            pos=i;
+            break;
+        }
+    }
+    resultado9.innerText= pos==-1?"❌ NO ENCONTRADO":"📍 Posición: "+pos;
+}
+
+// Ejercicio 10
+function ejercicio10(){
+    let A=[], B=[], C=[];
+    for(let i=0;i<20;i++){
+        A[i]=i+1;
+        B[i]=i+1;
+    }
+    for(let i=0;i<20;i++){
+        C[i]=A[i]*B[19-i];
+    }
+    resultado10.innerText=C.join(", ");
+}
+
+// Ejercicio 11
+function ejercicio11(){
+    let F=[];
+    F[0]=0;
+    F[1]=1;
+    for(let i=2;i<100;i++)
+        F[i]=F[i-1]+F[i-2];
+    resultado11.innerText=F.join(", ");
+}
+</script>
+
+</body>
+</html>
